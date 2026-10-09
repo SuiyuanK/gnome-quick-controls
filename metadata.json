@@ -1,0 +1,10 @@
+{
+  "uuid": "hide-airplane-mode@vv.local",
+  "name": "Hide Airplane Mode",
+  "description": "Hide the Airplane Mode tile for a more symmetric Quick Settings layout, with system Airplane Mode control in preferences.",
+  "shell-version": [
+    "51"
+  ],
+  "version": 1,
+  "url": "https://github.com/SuiyuanK/gnome-hide-airplane-mode"
+}
