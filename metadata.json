@@ -4,6 +4,7 @@
   "description": "为了让两列按钮保持对称，单独设置快捷按钮的显示方式，并从偏好设置打开对应的系统设置页。隐藏不会关闭功能。",
   "shell-version": ["51"],
   "settings-schema": "org.gnome.shell.extensions.vv-quick-controls",
-  "version": 2,
+  "version": 3,
+  "version-name": "2.1.0",
   "url": "https://github.com/SuiyuanK/gnome-quick-controls"
 }

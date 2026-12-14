@@ -28,7 +28,7 @@
 
 适用于 **GNOME Shell 51**，设置界面为简体中文。使用系统提供的 GJS、GTK 4 和 libadwaita。
 
-以下说明对应 main 分支。v2.0.0 安装包仍使用旧版偏好设置，操作按钮会直接切换功能。
+从 v2.0.0 升级时，先备份对扩展源码的个人修改，再在下方安装命令的 `install` 后加上 `--force`，覆盖旧版文件。v2.1.0 的「设置」会打开系统设置页，v2.0.0 的操作按钮会直接切换功能。
 
 从 [Releases](https://github.com/SuiyuanK/gnome-quick-controls/releases) 下载新版安装包。如果用过旧版 Hide Airplane Mode，先执行 `gnome-extensions disable hide-airplane-mode@vv.local`，避免两个扩展同时管理飞行模式按钮。新版使用独立 UUID，旧版可以保留。
 
