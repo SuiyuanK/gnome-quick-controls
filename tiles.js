@@ -8,7 +8,7 @@ export const tiles = {
     bluetooth: ['_bluetooth', '蓝牙', 'bluetooth-symbolic', 'bluetooth'],
     power: ['_powerProfiles', '电源模式', 'power-profile-balanced-symbolic', 'power'],
     night: ['_nightLight', '夜灯', 'night-light-symbolic', 'display'],
-    dark: ['_darkMode', '暗色样式', 'weather-clear-night-symbolic', 'appearance'],
+    dark: ['_darkMode', '暗色样式', 'weather-clear-night-symbolic', 'background'],
     dnd: ['_doNotDisturb', '请勿打扰', 'notifications-disabled-symbolic', 'notifications'],
     keyboard: ['_backlight', '键盘背光', 'display-brightness-symbolic', 'power'],
     airplane: ['_rfkill', '飞行模式', 'airplane-mode-symbolic', 'wifi'],

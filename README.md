@@ -20,11 +20,15 @@
 
 支持图中的八个按钮，以及移动网络、蓝牙网络、VPN、键盘背光和自动旋转。要复现图中的布局，可以把图中八项设为「一直显示」，其余五项设为「一直隐藏」。扩展保留系统顺序，不管理第三方按钮。具体布局取决于 GNOME 创建了哪些按钮。
 
-点击偏好设置右侧的「设置」会直接切换实际功能，即使面板按钮已隐藏也能使用。无法操作时，按钮显示「不可用」。比如，你可以隐藏「飞行模式」，再从偏好设置开启或关闭它。开启飞行模式可能中断无线连接。只修改显示方式不会切换功能。
+点击偏好设置右侧的「设置」会打开对应的 GNOME 系统设置页，不会直接切换功能。当前不可用的项目显示「不可用」。
+
+列表会随显示方式和设备状态自动排序。「一直显示」和「一直隐藏」排在前面，「自动」居中，不可用的项目始终排在最后。同组顺序保持不变，快捷面板上的按钮不会跟着重排。
 
 ## 安装与升级
 
 适用于 **GNOME Shell 51**，设置界面为简体中文。使用系统提供的 GJS、GTK 4 和 libadwaita。
+
+以下说明对应 main 分支。v2.0.0 安装包仍使用旧版偏好设置，操作按钮会直接切换功能。
 
 从 [Releases](https://github.com/SuiyuanK/gnome-quick-controls/releases) 下载新版安装包。如果用过旧版 Hide Airplane Mode，先执行 `gnome-extensions disable hide-airplane-mode@vv.local`，避免两个扩展同时管理飞行模式按钮。新版使用独立 UUID，旧版可以保留。
 
@@ -43,11 +47,11 @@ gnome-extensions prefs quick-controls@vv.local
 
 ## 验证范围
 
-在 GNOME Shell 51.2 环境中检查了 JavaScript 语法、GSettings 模式和 GTK 偏好窗口加载，并模拟测试了 13 项按钮的隐藏、固定、切换和恢复。尚未在重新登录后的 Shell 中实测网线插拔或无线开关。上图是用户提供的布局参考。扩展使用 GNOME Shell 内部接口，跨版本可能需要适配。
+在 GNOME Shell 51.2 环境中检查了 JavaScript 语法、GSettings 模式和 GTK 偏好窗口加载，并模拟测试了 13 项按钮的隐藏、固定、设置页入口、动态排序和恢复。尚未在重新登录后的 Shell 中实测网线插拔或无线开关。上图是用户提供的布局参考。扩展使用 GNOME Shell 内部接口，跨版本可能需要适配。
 
 ## English
 
-Keep GNOME Quick Settings symmetrical, even when Ethernet is unplugged. Each of 13 built-in tiles can follow GNOME, stay hidden, or stay visible. Available functions can also be toggled from preferences.
+Keep GNOME Quick Settings symmetrical, even when Ethernet is unplugged. Each of 13 built-in tiles can follow GNOME, stay hidden, or stay visible. The Settings button opens the corresponding GNOME Settings panel. Preferences list pinned and hidden tiles first, automatic tiles next, and unavailable tiles last.
 
 Implemented entirely by OpenAI Codex, including code, preferences, testing, documentation and release preparation. The user supplied the requirements and reference screenshot.
 
