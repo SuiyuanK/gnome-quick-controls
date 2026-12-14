@@ -11,7 +11,7 @@ export default class Preferences extends ExtensionPreferences {
         window.add(page);
         window.set_default_size(680, 740);
         const group = new Adw.PreferencesGroup({title: '快捷按钮',
-            description: '自动隐藏跟随系统。隐藏只移除按钮，右侧仍可切换功能。设备不可用时，固定的按钮可打开系统设置。'});
+            description: '“自动”跟随系统。隐藏只移除按钮，右侧仍可切换功能。设备不可用时，固定的按钮可打开系统设置。'});
         page.add(group);
         const rows = {};
         const nonce = GLib.uuid_string_random();
@@ -21,7 +21,7 @@ export default class Preferences extends ExtensionPreferences {
         for (const [id, [, title, icon]] of Object.entries(tiles)) {
             const row = new Adw.ActionRow({title, use_markup: false});
             row.add_prefix(new Gtk.Image({icon_name: icon}));
-            const mode = Gtk.DropDown.new_from_strings(['自动隐藏', '一直隐藏', '一直显示']);
+            const mode = Gtk.DropDown.new_from_strings(['自动', '一直隐藏', '一直显示']);
             mode.valign = Gtk.Align.CENTER;
             mode.tooltip_text = title + ' · 显示方式';
             const action = new Gtk.Button({valign: Gtk.Align.CENTER, sensitive: false,
@@ -52,8 +52,7 @@ export default class Preferences extends ExtensionPreferences {
                 const [available, checked, subtitle] = data?.[id] ?? [];
                 entry.checked = checked;
                 action.sensitive = Boolean(session && available);
-                action.label = id === 'power' ? '切换' : checked ? '关闭' : '开启';
-                if (!action.sensitive) action.label = '不可用';
+                action.label = action.sensitive ? '设置' : '不可用';
                 row.subtitle = !session ? '等待扩展启用' : !available ?
                     (id === 'wired' ? '未连接' : '当前不可用') :
                     subtitle || (checked ? '已开启' : '已关闭');
