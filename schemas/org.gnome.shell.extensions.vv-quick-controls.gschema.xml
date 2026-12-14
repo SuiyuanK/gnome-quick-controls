@@ -1,0 +1,7 @@
+<schemalist>
+ <schema id="org.gnome.shell.extensions.vv-quick-controls" path="/org/gnome/shell/extensions/vv-quick-controls/">
+  <key name="rules" type="a{si}"><default>{'wired': 2}</default></key>
+  <key name="state" type="s"><default>'[]'</default></key>
+  <key name="request" type="s"><default>''</default></key>
+ </schema>
+</schemalist>

@@ -1,10 +1,9 @@
 {
-  "uuid": "hide-airplane-mode@vv.local",
-  "name": "Hide Airplane Mode",
-  "description": "Hide the Airplane Mode tile for a more symmetric Quick Settings layout, with system Airplane Mode control in preferences.",
-  "shell-version": [
-    "51"
-  ],
-  "version": 1,
-  "url": "https://github.com/SuiyuanK/gnome-hide-airplane-mode"
+  "uuid": "quick-controls@vv.local",
+  "name": "快捷设置管理器 · Quick Controls",
+  "description": "为了让两列按钮保持对称，单独设置快捷按钮的显示方式，并从偏好设置切换实际功能。隐藏不会关闭功能。",
+  "shell-version": ["51"],
+  "settings-schema": "org.gnome.shell.extensions.vv-quick-controls",
+  "version": 2,
+  "url": "https://github.com/SuiyuanK/gnome-quick-controls"
 }
