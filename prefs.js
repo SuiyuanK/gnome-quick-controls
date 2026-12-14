@@ -1,3 +1,4 @@
+import Gio from 'gi://Gio';
 import GioUnix from "gi://GioUnix";
 import Adw from 'gi://Adw';
 import Gtk from 'gi://Gtk';
@@ -18,6 +19,7 @@ export default class Preferences extends ExtensionPreferences {
         group.add(list);
         const rows = {};
         const nonce = GLib.uuid_string_random();
+        const request = nonce + '/ping/' + Gio.DBus.session.get_unique_name();
         let updating = false;
         let session;
         const read = () => settings.get_value('rules').deepUnpack();
@@ -68,19 +70,26 @@ export default class Preferences extends ExtensionPreferences {
                     (id === 'wired' ? '未连接' : '当前不可用') :
                     subtitle || (checked ? '已开启' : '已关闭');
             }
+            let changed = false;
             entries.forEach(({row, mode, action}, index) => {
                 const priority = !action.sensitive ? 2 : mode.selected === 0 ? 1 : 0;
-                ranks.set(row, priority * entries.length + index);
+                const rank = priority * entries.length + index;
+                if (rank !== ranks.get(row)) {
+                    ranks.set(row, rank);
+                    changed = true;
+                }
             });
-            list.invalidate_sort();
+            if (changed) list.invalidate_sort();
             updating = false;
         };
         const ids = ['rules', 'state'].map(key => settings.connect('changed::' + key, refresh));
         window.connect('close-request', () => {
             ids.forEach(id => settings.disconnect(id));
+            if (settings.get_string('request') === request)
+                settings.reset('request');
             return false;
         });
         refresh();
-        settings.set_string('request', nonce + '/ping');
+        settings.set_string('request', request);
     }
 }

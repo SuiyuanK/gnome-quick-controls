@@ -28,7 +28,7 @@
 
 适用于 **GNOME Shell 51**，设置界面为简体中文。使用系统提供的 GJS、GTK 4 和 libadwaita。
 
-从 v2.0.0 升级时，先备份对扩展源码的个人修改，再在下方安装命令的 `install` 后加上 `--force`，覆盖旧版文件。v2.1.0 的「设置」会打开系统设置页，v2.0.0 的操作按钮会直接切换功能。
+从旧版本升级时，先备份对扩展源码的个人修改，再在下方安装命令的 `install` 后加上 `--force`，覆盖旧版文件。v2.1.0 及后续版本的「设置」会打开系统设置页，v2.0.0 的操作按钮会直接切换功能。
 
 从 [Releases](https://github.com/SuiyuanK/gnome-quick-controls/releases) 下载新版安装包。如果用过旧版 Hide Airplane Mode，先执行 `gnome-extensions disable hide-airplane-mode@vv.local`，避免两个扩展同时管理飞行模式按钮。新版使用独立 UUID，旧版可以保留。
 
@@ -44,6 +44,10 @@ gnome-extensions prefs quick-controls@vv.local
 ```
 
 想恢复系统布局，运行 `gnome-extensions disable quick-controls@vv.local`。旧版源码和安装包保留在 [v1.0.0](https://github.com/SuiyuanK/gnome-quick-controls/releases/tag/v1.0.0)。
+
+## 按需加载
+
+仅在「一直显示」的原生按钮消失时创建备用按钮，原生按钮恢复后随即释放。偏好设置关闭时停止同步按钮状态。全部设为「自动」时，不再监听单个按钮的属性变化。
 
 ## 验证范围
 
